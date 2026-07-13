@@ -1,0 +1,25 @@
+\begin{frame}{Scale invariance of flicker noise}
+    \begin{equation}
+        P(f_1, f_2) \propto \int_{f_1}^{f_2} \frac{1}{f} df = log\bigg(\frac{f1}{f2}\bigg)
+    \end{equation}
+Equal power in equal logarithmic bins. Noise "looks" the same if you keep zooming in. Correlation function given in terms of the cosine integral.
+\begin{equation}
+    C(\tau) \propto \int_{f_1}^{f_2} \frac{cos(2 \pi f \tau)}{f} df
+\end{equation}
+\end{frame}
+
+\begin{frame}{Scale invariance of flicker noise}
+The noise is both low-frequency divergent and high-frequency divergent. Both "drift-y and choppy", c.f. random walk.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/generated_noise.png}
+\end{minipage}
+\hspace{0.01\linewidth}%
+\begin{minipage}{0.75\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/zoomed_in.png}
+\end{minipage}
+\end{center}    
+\end{frame}

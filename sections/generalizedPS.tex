@@ -1,0 +1,35 @@
+\begin{frame}{Comparison with Voss-McCartney}
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/voss.png}
+    \end{figure}
+Voss-McCartney's method has 1-2 dB ripples throughout the spectrum. Only works for a scale factor of 2 (adding power in octaves).
+
+\end{frame}
+
+\begin{frame}{Specs and advantages}
+
+Single core $\sim$ 17 Msamp/s on i7-12700KF; 22 Msamp/s on Apple cores. Achieving $\sim$25--30\% of single core white noise generation speed.
+
+Circular buffers use $<$2 MB. Buffer sizes are tunable and it's possible to use smaller.
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/ourmethod.png}
+    \end{figure}
+
+Current algorithm is exact throughout the spectrum with the exception of 1-2 dB "stitching" artifact at decade boundaries. It may be possible to compensate for it.
+
+\end{frame}
+
+\begin{frame}{Specs and advantages}
+\begin{enumerate}
+    \item Real-time streaming generation
+    \item Arbitrary number of decades.
+    \item Constant time per sample.
+    \item Arbitrary power spectrum and scale factor.
+    \item Allows state-saving. Can generate from same timestream later.
+    \item Low-memory footprint to enable implementation on FPGAs.
+\end{enumerate}
+For an arbitrary PS, we'll have a unique IIR filter response function for each decade because the correlation function varies with decades. All else stays the same.
+\end{frame}

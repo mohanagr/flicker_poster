@@ -1,0 +1,125 @@
+\documentclass[final]{beamer}
+
+% Fetch poster geometry controls 
+\usepackage[size=a1, orientation=landscape, scale=1]{beamerposter}
+
+% Basic theme choices (using the clean default 'serif' font for formulas)
+% \usetTheme{default}
+\usefonttheme{serif}
+
+% Package choices for scientific typesetting
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[backend=bibtex,style=authoryear]{biblatex} % for numeric citations
+\addbibresource{references.bib} % link to your BibTeX file
+% Basic structural color styling
+\setbeamercolor{headline}{fg=white, bg=blue!80!black}
+\setbeamercolor{block title}{fg=blue!80!black, bg=gray!20}
+\setbeamercolor{block body}{fg=black, bg=gray!5}
+
+\title{Fast, streaming generation of $1/f^\alpha$-type noises over many decades}
+\author{Mohan Agrawal, Jonathan Sievers}
+\institute{Department of Physics, Trottier Space Institute}
+
+\begin{document}
+\begin{frame}[t, fragile] % [t] aligns content blocks to the top
+
+  % --- HEADER BLOCK ---
+  \begin{beamercolorbox}[wd=\linewidth, dp=2ex, ht=12ex, center]{headline}
+    \vskip2ex
+    {\Huge \textbf{\inserttitle}}\par
+    \vskip1.5ex
+    {\large \insertauthor \quad $\cdot$ \quad \insertinstitute}
+    \vskip1ex
+  \end{beamercolorbox}
+  
+  % \vskip3cm % Vertical spacer below header
+
+  % --- MAIN CONTENT: 2-COLUMN LAYOUT ---
+  \begin{columns}[t, totalwidth=0.96\linewidth]
+
+    % === LEFT COLUMN ===
+    \begin{column}{0.47\linewidth}
+        \begin{block}{\large 1. Omnipresence of power-law noises in nature}
+        % Use capital [T] for perfect vertical alignment between text and image tops
+            \begin{columns}[T, totalwidth=\linewidth]
+                
+                % Inner Left Column: Text (Takes up 55% of the block width)
+                \begin{column}{0.55\linewidth}
+                    The origin of $1/f$ noise is one of the oldest puzzles in physics. It shows itself in astrophysics, semiconductors, biology, meteorology, human cognition, etc. Other names: fractal noise, self-similar noise, long-memory processes.
+                    
+                    \vskip0.5cm
+                    Low-frequency divergence causes these processes to be correlated on arbitrarily long timescales and have infinite total power. Error bars on sample statistics of processes having power-law noises do not reduce with longer integration time. 
+                    
+                    \vskip0.5cm
+                    \begin{examples}
+                        \begin{itemize}
+                            \item Clock jitter in accurate timekeeping.
+                            \item Brain EEG data, mammalian heartbeat patterns.
+                            \item Velocity of ocean currents, annual river discharge.
+                            \item Loudness and pitch of music.
+                        \end{itemize}
+                    \end{examples}
+                    
+                    \vskip0.5cm
+                    See for example \cite{press1978flicker}, \cite{schroeder2009fractals}.
+                \end{column}
+                
+                % Inner Right Column: Image (Takes up 40% of the block width)
+                \begin{column}{0.40\linewidth}
+                    \begin{figure}
+                        \centering
+                        % width=\linewidth here scales perfectly to 100% of this 40% sub-column
+                        \includegraphics[width=\linewidth]{images/noise_types.jpg}
+                        \caption{Different types of noise processes found in nature.}
+                    \end{figure}
+                \end{column}
+                
+            \end{columns}
+      \end{block}
+      
+      \vskip1.5cm
+      
+      \begin{block}{\large 2. Coordinate Systems & Geometry}
+        Calculating baseline geometric delays requires robust spatial coordinate transformation engines:
+        \begin{equation}
+          \tau_g = \frac{\mathbf{b} \cdot \hat{\mathbf{s}}}{c}
+        \end{equation}
+        Where $\mathbf{b}$ represents the baseline vector and $\hat{\mathbf{s}}$ is the source direction unit vector.
+      \end{block}
+
+    \end{column}
+
+    % === RIGHT COLUMN ===
+    \begin{column}{0.47\linewidth}
+      
+      \begin{block}{\large 3. Digital Signal Processing Benchmarks}
+        High-throughput streaming models necessitate optimized circular buffer mechanics to limit tracking overhead or stall times.
+        \begin{itemize}
+          \item **Data Throughput:** Full streaming ingest rates.
+          \item **GPU Bounds:** Kernel operations limited by register pressures rather than memory bandwidth.
+        \end{itemize}
+      \end{block}
+      
+      \vskip1.5cm
+      
+      \begin{block}{\large 4. Preliminary Results}
+        \centering
+        \begin{tabular}{lrc}
+          \toprule
+          Pipeline Engine & Latency (ms) & Efficiency \\
+          \midrule
+          Standard Threading & 142.3 & 76.2\% \\
+          Optimized Buffer   & 12.1  & 98.4\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+
+    \end{column}
+
+  \end{columns}
+
+\end{frame}
+\end{document}

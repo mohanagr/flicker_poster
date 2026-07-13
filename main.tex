@@ -1,0 +1,69 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Welcome to Overleaf --- just edit your LaTeX on the left,
+% and we'll compile it for you on the right. If you open the
+% 'Share' menu, you can invite other users to edit at the same
+% time. See www.overleaf.com/learn for more info. Enjoy!
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{beamer}
+\usepackage{tikz}
+\usepackage[backend=bibtex,style=authoryear]{biblatex} % for numeric citations
+\addbibresource{references.bib} % link to your BibTeX file
+\usetheme{Copenhagen}
+\usecolortheme{default}
+
+\title[Fast, streaming generation of $1/f^\alpha$ type noises] %optional
+{Fast, streaming generation of $1/f^\alpha$ type noises}
+\subtitle{A new parallelizable algorithm}
+\author[Mohan Agrawal] % (optional)
+{Mohan Agrawal \and Jon Sievers}
+
+% \institute[VFU] % (optional)
+% {
+%   \inst{1}%
+%   Faculty of Physics\\
+%   Very Famous University
+%   \and
+%   \inst{2}%
+%   Faculty of Chemistry\\
+%   Very Famous University
+% }
+
+\date[VLC 2021] % (optional)
+{Radio Lab Group Meeting, June 2025}
+
+% Use a simple TikZ graphic to show where the logo is positioned
+% \logo{\begin{tikzpicture}
+% \filldraw[color=red!50, fill=red!25, very thick](0,0) circle (0.5);
+% \node[draw,color=white] at (0,0) {LOGO HERE};
+% \end{tikzpicture}}
+
+%End of title page configuration block
+%------------------------------------------------------------
+%The next block of commands puts the table of contents at the 
+%beginning of each section and highlights the current section:
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+%------------------------------------------------------------
+\begin{document}
+\frame{\titlepage}
+
+\input{sections/intro}
+\input{sections/properties}
+\input{sections/generation}
+\input{sections/upsampling}
+\input{sections/generalizedPS}
+
+
+% \begin{frame}[allowframebreaks]
+% \frametitle{References}
+% \end{frame}
+
+\end{document}

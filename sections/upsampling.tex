@@ -1,0 +1,92 @@
+\begin{frame}{Multi-decade generation}
+    Now that we can generate 1 decade, how do we generalize to multiple decades?
+
+    Add an oversampled version of one realization to a second realization.
+    
+\end{frame}
+
+\begin{frame}{Multi-decade generation - upsampling}
+
+A bandlimited signal $x(t)$ sampled at $f_s$ can be recovered with the ideal sinc interpolator.
+\begin{equation}
+    x(t) = \sum_n x(n/f_s)sinc(f_st-n) = \sum_n x[n]sinc(f_st-n)
+\end{equation}
+The signal can then be upsampled to a new sampling frequency $f_s'$, s.t. $f_s' > f_s$,
+\begin{equation}
+    x_{up}[m] = \sum_n x[n]sinc(mf_s/f_s'-n) = \sum_n x[n]sinc\bigg(\frac{m-Ln}{L}\bigg)
+\end{equation}
+\end{frame}
+
+\begin{frame}{Multi-decade generation - upsampling}
+
+In practice, we can't do infinite sums. But truncated sums will cause ringing and sidelobes. Solving this problem is the world of FIR filter design.
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/upsamp.jpg}
+    \end{figure}
+
+
+    
+\end{frame}
+
+\begin{frame}{Multi-decade generation - upsampling}
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{images/osamp_filter.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Multi-decade generation - upsampling}
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/onedecade.png}
+    \end{figure}
+
+Upsample and scale the previous realization.
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/onedecade_osamp.png}
+    \end{figure}
+
+\end{frame}
+
+\begin{frame}{Multi-decade generation - upsampling}
+
+Add a new realization to previous.
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/twodecade.png}
+    \end{figure}
+
+\end{frame}
+
+\begin{frame}{Multi-decade generation}
+    We can do the forward generation loop for as many decades as we want. 
+    \begin{figure}[h]
+    \centering
+\includegraphics[width=0.5\linewidth]{images/osamp.jpg}
+\end{figure}
+
+Works for small cases, but bad scaling with memory and decades, and doesn't lend itself to real-time streaming. For 1B points in $N$th decade, I need to generate 100M points $(N-1)$th decade, 10M points in $(N-2)$th decade and so on.
+    
+\end{frame}
+
+\begin{frame}{Multi-decade generation with trees}
+    
+Flip the idea: instead of forward generation, we only generate the deepest level (highest frequency decade) and traverse the parent nodes when required.
+
+Recursive depth-first traversal has asymptotically constant generation rate with increasing decades!
+    
+\end{frame}
+
+\begin{frame}{Making it go fast}
+
+Fast polyphase interpolation with SIMD parallelization.
+
+Frame allocation/de-acllocation is time-consuming. Iterative DFS with a stack exposes additional benefits of branch prediction and aggressive compiler optimizations (like auto-vectorization and loop unrolling) where possible.
+
+\end{frame}
